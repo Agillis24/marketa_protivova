@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 
+/**
+ * Odhalení obsahu při scrollování. Obsah je ve výchozím stavu viditelný a skryje se až po
+ * spuštění skriptu, a jen pokud leží pod okrajem okna. Když se JavaScript nenačte, text zůstane.
+ */
 export function useScrollReveal() {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || element.getBoundingClientRect().top < window.innerHeight) return;
 
+    setIsHidden(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
+          setIsHidden(false);
           observer.disconnect();
         }
       },
@@ -22,5 +27,5 @@ export function useScrollReveal() {
     return () => observer.disconnect();
   }, []);
 
-  return { ref, isVisible };
+  return { ref, isHidden };
 }

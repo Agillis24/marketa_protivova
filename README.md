@@ -14,7 +14,7 @@ Jednostránkový web advokátní kanceláře (Praha, Kladno). Běží na GitHub 
 
 `npm run build` po běžném buildu vyrenderuje stránku i na serveru (`src/entry-server.tsx`) a skript `scripts/prerender.mjs` vloží hotové HTML do `dist/index.html`. Text webu tak vidí i vyhledávače a roboti, kteří nespouštějí JavaScript (Seznam, AI crawlery), a v prohlížeči se zobrazí dřív. React pak stránku jen „oživí" (hydratace).
 
-Při úpravách komponent proto platí jediné pravidlo: první vykreslení nesmí záviset na `window`, `document` ani `localStorage`. Takový kód patří do `useEffect`.
+Při úpravách komponent proto platí jediné pravidlo: první vykreslení nesmí záviset na `window`, `document`, `localStorage` ani na aktuálním datu. Takový kód patří do `useEffect`. Jinak se HTML v prohlížeči liší od předrenderovaného a React celou stránku zahodí a vykreslí znovu.
 
 ## Vývoj
 
@@ -41,7 +41,8 @@ Každý push do větve `main` spustí workflow `.github/workflows/deploy.yml`, k
 | Texty úvodu, služeb, kanceláří, formuláře | `src/app/components/hero.tsx`, `services.tsx`, `offices.tsx`, `contact-form.tsx` |
 | Meta tagy, Open Graph, strukturovaná data (JSON-LD) | `index.html` |
 | Barvy | `src/styles/theme.css` (`--primary`, `--accent`) |
-| Hlavní fotka | `public/images/hero-*.webp` (3 velikosti) |
+| Hlavní fotka | `public/images/hero-*.avif` a záložní `hero-*.webp` (3 velikosti od každého formátu) |
+| Ikony webu | `public/favicon.svg`, z něj vytvořené `favicon-48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` |
 | Náhled při sdílení | `public/og-image.jpg` (1200 x 630) |
 | Sitemap, robots, security.txt | `public/sitemap.xml`, `public/robots.txt`, `public/.well-known/security.txt` (pole Expires obnovit do 28. 9. 2027) |
 

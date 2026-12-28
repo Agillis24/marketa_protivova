@@ -25,8 +25,7 @@ export function PrivacyPolicy() {
       <DialogContent className="sm:max-w-3xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle
-            
-           className="font-display text-2xl md:text-3xl text-primary"
+            className="font-display text-2xl md:text-3xl text-primary"
           >
             Zásady ochrany osobních údajů
           </DialogTitle>
@@ -44,20 +43,20 @@ export function PrivacyPolicy() {
               A. Správce
             </h3>
             <p>
-              Správcem osobních údajů je Mgr. Markéta Protivová, advokátka, IČO: 66243831, se sídlem Vašatova 1499, 272 01 Kladno (dále jen „správce" či „advokát"). V případě poskytování právních služeb v rámci trvalé spolupráce je advokát společným správcem s advokátní kanceláří, s níž spolupracuje.
+              Správcem osobních údajů je Mgr. Markéta Protivová, advokátka, IČO: 66243831, se sídlem Vašatova 1499, 272 01 Kladno (dále jen „správce“ či „advokát“). V případě poskytování právních služeb v rámci trvalé spolupráce je advokát společným správcem s advokátní kanceláří, s níž spolupracuje.
             </p>
             <p>
               Správce je možné kontaktovat písemně na adrese sídla, elektronickou poštou na adrese{' '}
               <a
                 href="mailto:protivova@volny.cz"
-                className="text-accent hover:underline"
+                className="text-primary underline decoration-accent underline-offset-2 hover:decoration-primary"
               >
                 protivova@volny.cz
               </a>
               , případně telefonicky na čísle{' '}
               <a
                 href="tel:+420602662167"
-                className="text-accent hover:underline"
+                className="text-primary underline decoration-accent underline-offset-2 hover:decoration-primary"
               >
                 +420 602 662 167
               </a>

@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 
 export function MobileCallButton() {
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 md:hidden">
+    <aside aria-label="Rychlý kontakt" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 md:hidden">
       <Button
         asChild
         size="lg"
@@ -14,6 +14,6 @@ export function MobileCallButton() {
           Zavolat
         </a>
       </Button>
-    </div>
+    </aside>
   );
 }

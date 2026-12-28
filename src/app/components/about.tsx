@@ -25,12 +25,11 @@ export function About() {
               <p 
                 className="text-base md:text-lg lg:text-xl text-foreground/90 leading-relaxed italic text-center"
               >
-                „Jsem advokátka se zaměřením na občanské, trestní a rodinné právo. Klientům pomáhám hledat praktická a realistická řešení, kterým porozumí i bez složité právničiny. Preferuji osobní přístup, rychlou komunikaci a pečlivou přípravu každého případu. Kancelář mám v centru Prahy, kde se s vámi ráda sejdu osobně nebo online."
+                „Jsem advokátka se zaměřením na občanské, trestní a rodinné právo. Klientům pomáhám hledat praktická a realistická řešení, kterým porozumí i bez složité právničiny. Preferuji osobní přístup, rychlou komunikaci a pečlivou přípravu každého případu. Kancelář mám v centru Prahy, kde se s vámi ráda sejdu osobně nebo online.“
               </p>
               <footer className="mt-6 md:mt-8 text-center">
-                <cite 
-                   
-                 className="font-display not-italic text-lg md:text-xl text-primary font-semibold"
+                <cite
+                  className="font-display not-italic text-lg md:text-xl text-primary font-semibold"
                 >
                   Mgr. Markéta Protivová
                 </cite>

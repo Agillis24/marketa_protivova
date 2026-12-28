@@ -18,7 +18,8 @@ if (!html.includes(placeholder)) {
 }
 
 const appHtml = render();
-await writeFile(indexPath, html.replace(placeholder, `<div id="root">${appHtml}</div>`));
+// Náhrada je funkce, protože v textovém řetězci by se znaky jako $& vyhodnotily jako vzor.
+await writeFile(indexPath, html.replace(placeholder, () => `<div id="root">${appHtml}</div>`));
 await rm(ssrDir, { recursive: true, force: true });
 
 console.log(`Předrenderováno: ${(appHtml.length / 1024).toFixed(1)} kB HTML do dist/index.html`);

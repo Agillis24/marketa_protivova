@@ -25,8 +25,7 @@ export function LegalInfo() {
       <DialogContent className="sm:max-w-3xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle
-            
-           className="font-display text-2xl md:text-3xl text-primary"
+            className="font-display text-2xl md:text-3xl text-primary"
           >
             Právní informace
           </DialogTitle>
@@ -44,7 +43,7 @@ export function LegalInfo() {
               A. Úvodní ustanovení
             </h3>
             <p>
-              Mgr. Markéta Protivová, advokátka, IČO: 66243831, se sídlem Vašatova 1499, 272 01 Kladno (dále jen „advokát"), je zapsána v seznamu advokátů vedeném Českou advokátní komorou pod evidenčním č. 04874 a je tak v souladu se zákonem č. 85/1996 Sb., o advokacii, v platném znění, oprávněna k poskytování právních služeb.
+              Mgr. Markéta Protivová, advokátka, IČO: 66243831, se sídlem Vašatova 1499, 272 01 Kladno (dále jen „advokát“), je zapsána v seznamu advokátů vedeném Českou advokátní komorou pod evidenčním č. 04874 a je tak v souladu se zákonem č. 85/1996 Sb., o advokacii, v platném znění, oprávněna k poskytování právních služeb.
             </p>
           </div>
 
@@ -59,7 +58,7 @@ export function LegalInfo() {
                 href="https://www.cak.cz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline"
+                className="text-primary underline decoration-accent underline-offset-2 hover:decoration-primary"
               >
                 www.cak.cz
               </a>
@@ -86,7 +85,7 @@ export function LegalInfo() {
               Advokát nijak neručí za správnost a úplnost informací uvedených na těchto webových stránkách. Jejich obsah je výlučně obecné informativní povahy, nenahrazuje placené právní služby a nelze jej v žádném případě považovat za právní či odbornou radu ve smyslu § 2950 zákona č. 89/2012 Sb., občanský zákoník, v platném znění. V případě, že potřebujete odbornou právní radu pro váš individuální případ, obraťte se prosím na adresu{' '}
               <a
                 href="mailto:protivova@volny.cz"
-                className="text-accent hover:underline"
+                className="text-primary underline decoration-accent underline-offset-2 hover:decoration-primary"
               >
                 protivova@volny.cz
               </a>
@@ -103,7 +102,7 @@ export function LegalInfo() {
               Obsah těchto webových stránek může být chráněn právem duševního vlastnictví dle platných právních předpisů České republiky. S žádostí o jeho využití se můžete obrátit na adresu{' '}
               <a
                 href="mailto:protivova@volny.cz"
-                className="text-accent hover:underline"
+                className="text-primary underline decoration-accent underline-offset-2 hover:decoration-primary"
               >
                 protivova@volny.cz
               </a>

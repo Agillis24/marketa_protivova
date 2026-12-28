@@ -6,18 +6,25 @@ export function Hero() {
     <section id="uvod" className="relative min-h-[85vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden px-4 pt-20 md:pt-24 pb-12 md:pb-16">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
-          src="/images/hero-1280.webp"
-          srcSet="/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero-1920.webp 1920w"
-          sizes="100vw"
-          width={1920}
-          height={1280}
-          // React 18 zná atribut jen v malých písmenech
-          {...{ fetchpriority: 'high' }}
-          decoding="async"
-          alt="Panoramatický pohled na Prahu"
-          className="w-full h-full object-cover"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet="/images/hero-768.avif 768w, /images/hero-1280.avif 1280w, /images/hero-1920.avif 1920w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/hero-1280.webp"
+            srcSet="/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero-1920.webp 1920w"
+            sizes="100vw"
+            width={1920}
+            height={1280}
+            // React 18 zná atribut jen v malých písmenech
+            {...{ fetchpriority: 'high' }}
+            decoding="async"
+            alt="Panoramatický pohled na Prahu"
+            className="w-full h-full object-cover"
+          />
+        </picture>
         {/* Gradient overlays for better text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/75 to-muted/70" />
       </div>
@@ -29,8 +36,8 @@ export function Hero() {
           Mgr. Markéta Protivová
         </h1>
         
-        <p className="font-display text-xl sm:text-2xl md:text-3xl text-primary/80">
-          advokátka pro občanské, trestní a rozvodové právo v Praze
+        <p className="font-display text-xl sm:text-2xl md:text-3xl text-primary/80 text-balance">
+          advokátka pro občanské, trestní a&nbsp;rozvodové právo v&nbsp;Praze
         </p>
 
         {/* CTA Buttons */}
