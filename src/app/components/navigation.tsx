@@ -10,7 +10,7 @@ const navItems = [
   { label: 'Kontakt', href: '#kontakt' },
 ];
 
-export function Navigation() {
+export function Navigation({ homePath = '' }: { homePath?: string }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -57,7 +57,7 @@ export function Navigation() {
       >
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
           {/* Logo */}
-          <a href="#uvod" className="flex items-center gap-3 group" aria-label="Mgr. Markéta Protivová, přejít na úvod">
+          <a href={`${homePath}#uvod`} className="flex items-center gap-3 group" aria-label="Mgr. Markéta Protivová, přejít na úvod">
             <div className="w-10 h-10 rounded-full flex items-center justify-center transition-colors bg-accent/10">
               <Scale className="w-5 h-5 text-accent" aria-hidden="true" />
             </div>
@@ -71,7 +71,7 @@ export function Navigation() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={`${homePath}${item.href}`}
                 className="px-4 py-2 rounded-lg transition-all hover:bg-accent/10 text-primary font-medium"
               >
                 {item.label}
@@ -110,7 +110,7 @@ export function Navigation() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={`${homePath}${item.href}`}
                 onClick={closeMenu}
                 className="block w-full text-left px-4 py-3 rounded-lg text-primary font-medium hover:bg-accent/10 transition-all"
               >

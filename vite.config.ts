@@ -20,6 +20,10 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
+    rollupOptions: {
+      // Každá stránka webu má vlastní HTML soubor.
+      input: ['index.html', 'pravni-informace/index.html', 'ochrana-osobnich-udaju/index.html'],
+    },
     minify: 'terser',
     terserOptions: {
       compress: {
