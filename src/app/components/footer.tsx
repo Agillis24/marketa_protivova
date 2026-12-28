@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Scale, Mail, Phone, MapPin } from 'lucide-react';
-import { LegalInfo } from './legal-info';
-import { PrivacyPolicy } from './privacy-policy';
+import { Scale, Mail, Phone, MapPin, FileText, Shield } from 'lucide-react';
 
 export function Footer() {
   // Aktuální rok se doplní až po hydrataci. Kdyby se počítal rovnou při vykreslení, lišil by se
@@ -69,7 +67,7 @@ export function Footer() {
               IČO: 66243831
             </p>
             <p className="text-xs md:text-sm text-primary-foreground/70">
-              DIČ: Nejsme plátci DPH
+              DIČ: Nejsem plátce DPH
             </p>
             <p className="text-xs md:text-sm text-primary-foreground/70">
               <a 
@@ -139,9 +137,15 @@ export function Footer() {
         {/* Copyright */}
         <div className="mt-6 md:mt-8 pt-6 md:pt-8 border-t border-primary-foreground/10 text-center space-y-3">
           <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            <LegalInfo />
-            <span className="text-primary-foreground/40">•</span>
-            <PrivacyPolicy />
+            <a href="/pravni-informace/" className="text-xs md:text-sm text-primary-foreground/60 hover:text-accent transition-colors underline decoration-primary-foreground/20 hover:decoration-accent inline-flex items-center gap-1.5">
+              <FileText className="w-3 h-3 md:w-4 md:h-4" />
+              Právní informace
+            </a>
+            <span className="text-primary-foreground/40" aria-hidden="true">•</span>
+            <a href="/ochrana-osobnich-udaju/" className="text-xs md:text-sm text-primary-foreground/60 hover:text-accent transition-colors underline decoration-primary-foreground/20 hover:decoration-accent inline-flex items-center gap-1.5">
+              <Shield className="w-3 h-3 md:w-4 md:h-4" />
+              Zásady ochrany osobních údajů
+            </a>
           </div>
           <p className="text-xs md:text-sm text-primary-foreground/60">
             © {year} Mgr. Markéta Protivová. Všechna práva vyhrazena.
