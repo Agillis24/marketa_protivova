@@ -60,7 +60,7 @@ export function ContactForm() {
   };
 
   return (
-    <section id="kontakt" className="py-12 md:py-20 px-4 bg-muted/30">
+    <section id="kontakt" className="py-12 md:py-20 px-4 bg-white">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12 space-y-4">
@@ -76,7 +76,7 @@ export function ContactForm() {
         {/* Form */}
         <form 
           onSubmit={handleSubmit}
-          className="space-y-5 md:space-y-6 bg-white p-6 md:p-8 lg:p-10 rounded-2xl border border-border/50"
+          className="space-y-5 md:space-y-6 bg-muted/20 p-6 md:p-8 lg:p-10 rounded-2xl border border-border/50"
           aria-label="Kontaktní formulář"
         >
           {/* FormSubmit Configuration */}

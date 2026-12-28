@@ -39,7 +39,6 @@ Každý push do větve `main` spustí workflow `.github/workflows/deploy.yml`, k
 | Co | Soubor |
 | --- | --- |
 | Texty úvodu, služeb, kanceláří, formuláře | `src/app/components/hero.tsx`, `services.tsx`, `offices.tsx`, `contact-form.tsx` |
-| Časté dotazy (text i strukturovaná data FAQPage) | `src/app/components/faq.tsx` |
 | Právní informace, zásady ochrany osobních údajů | `src/app/components/legal-info.tsx`, `privacy-policy.tsx` |
 | Meta tagy, Open Graph, strukturovaná data (JSON-LD) | `index.html`, u právních textů `pravni-informace/index.html` a `ochrana-osobnich-udaju/index.html` |
 | Barvy | `src/styles/theme.css` (`--primary`, `--accent`) |
@@ -50,4 +49,4 @@ Každý push do větve `main` spustí workflow `.github/workflows/deploy.yml`, k
 
 Nová stránka potřebuje čtyři věci: vlastní složku s `index.html`, vstupní soubor v `src/`, záznam v `src/entry-server.tsx` a v `rollupOptions.input` ve `vite.config.ts`. Přidejte ji i do `public/sitemap.xml`.
 
-Po změně kontaktů je uveďte na třech místech: v komponentách (včetně `faq.tsx` a právních textů), v JSON-LD v `index.html` a v `public/ai.txt`.
+Po změně kontaktů je uveďte na třech místech: v komponentách (včetně právních textů), v JSON-LD v `index.html` a v `public/ai.txt`.
