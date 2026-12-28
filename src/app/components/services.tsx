@@ -11,24 +11,25 @@ const services = [
 ];
 
 export function Services() {
-  const { ref, isVisible } = useScrollReveal();
+  const { ref, isHidden } = useScrollReveal();
+  const revealClass = `transition-all motion-reduce:transition-none print:opacity-100 print:translate-y-0 ${
+    isHidden ? 'opacity-0 translate-y-8' : 'opacity-100 translate-y-0'
+  }`;
 
   return (
     <section id="sluzby" className="py-12 md:py-20 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div 
+        <div
           ref={ref}
-          className={`reveal text-center mb-12 md:mb-16 space-y-4 transition-all duration-700 motion-reduce:transition-none ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`text-center mb-12 md:mb-16 space-y-4 duration-700 ${revealClass}`}
         >
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-primary px-4">
             O službách
           </h2>
           <div className="w-20 h-1 bg-accent mx-auto rounded-full" />
           <p className="text-base md:text-lg text-foreground/70 max-w-3xl mx-auto leading-relaxed mt-6 px-4">
-            Poskytuji advokátní služby se zaměřením zejména na občanské, trestní a rozvodové právo. 
+            Poskytuji advokátní služby se zaměřením zejména na občanské, trestní a rozvodové právo.
           </p>
         </div>
 
@@ -37,25 +38,26 @@ export function Services() {
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <Card 
-                key={service.title} 
-                className={`reveal p-5 md:p-6 hover:shadow-xl transition-all duration-500 motion-reduce:transition-none border-border/50 hover:border-accent/50 group ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
+              // Postupné odhalení je na obalu, aby jeho zpoždění nebrzdilo efekt karty při najetí myší.
+              <div
+                key={service.title}
+                className={`duration-500 ${revealClass}`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className="space-y-3 md:space-y-4">
-                  <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                    <Icon className="w-6 h-6 md:w-7 md:h-7 text-accent" aria-hidden="true" />
+                <Card className="h-full p-5 md:p-6 hover:shadow-xl transition-all duration-300 border-border/50 hover:border-accent/50 group">
+                  <div className="space-y-3 md:space-y-4">
+                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                      <Icon className="w-6 h-6 md:w-7 md:h-7 text-accent" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg md:text-xl font-semibold text-primary">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm md:text-base text-foreground/70 leading-relaxed">
+                      {service.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg md:text-xl font-semibold text-primary">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm md:text-base text-foreground/70 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-              </Card>
+                </Card>
+              </div>
             );
           })}
         </div>

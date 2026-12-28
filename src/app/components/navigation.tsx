@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Scale, Menu, X } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -13,6 +13,7 @@ const navItems = [
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -22,15 +23,25 @@ export function Navigation() {
   }, []);
 
   // Otevřené mobilní menu: zavřít klávesou Escape a nescrollovat stránkou pod ním.
+  // Na širokém okně (otočení tabletu) menu zmizí, proto se musí zavřít i zde, jinak by zůstal
+  // zamčený scroll a na stránce by nebylo nic, čím ho odemknout.
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+      if (e.key !== 'Escape') return;
+      setIsMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const onDesktop = () => {
+      if (desktop.matches) setIsMobileMenuOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
       document.body.style.overflow = '';
     };
   }, [isMobileMenuOpen]);
@@ -70,6 +81,7 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <Button
+            ref={menuButtonRef}
             variant="ghost"
             size="icon"
             className="md:hidden"
@@ -92,7 +104,7 @@ export function Navigation() {
         <div id="mobilni-menu" className="fixed inset-0 z-40 md:hidden">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={closeMenu} aria-hidden="true" />
           <nav
-            className="absolute top-20 left-4 right-4 bg-white rounded-2xl shadow-2xl p-6 space-y-2"
+            className="absolute top-24 left-4 right-4 bg-white rounded-2xl shadow-2xl p-6 space-y-2"
             aria-label="Mobilní navigace"
           >
             {navItems.map((item) => (

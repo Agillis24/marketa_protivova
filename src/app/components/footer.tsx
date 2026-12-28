@@ -1,10 +1,16 @@
+import { useEffect, useState } from 'react';
 import { Scale, Mail, Phone, MapPin } from 'lucide-react';
 import { LegalInfo } from './legal-info';
 import { PrivacyPolicy } from './privacy-policy';
 
 export function Footer() {
+  // Aktuální rok se doplní až po hydrataci. Kdyby se počítal rovnou při vykreslení, lišil by se
+  // po Novém roce od předrenderovaného HTML a React by zahodil a znovu vykreslil celou stránku.
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   return (
-    <footer className="relative bg-primary text-primary-foreground py-12 md:py-16 px-4 overflow-hidden">
+    <footer className="relative bg-primary text-primary-foreground pt-12 pb-24 md:py-16 px-4 overflow-hidden">
       {/* Decorative Gold Background Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Top-right gold gradient circle */}
@@ -138,7 +144,7 @@ export function Footer() {
             <PrivacyPolicy />
           </div>
           <p className="text-xs md:text-sm text-primary-foreground/60">
-            © {new Date().getFullYear()} Mgr. Markéta Protivová. Všechna práva vyhrazena.
+            © {year} Mgr. Markéta Protivová. Všechna práva vyhrazena.
           </p>
         </div>
       </div>

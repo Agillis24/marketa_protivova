@@ -46,7 +46,7 @@ export function Offices() {
                   <h3 className="font-display text-xl md:text-2xl text-primary">
                     Advokátní kancelář Praha 1
                   </h3>
-                  <p className="text-sm text-foreground/60 mt-1">
+                  <p className="text-sm text-foreground/70 mt-1">
                     Objednání osobní schůzky je možné po předchozí domluvě e‑mailem nebo telefonicky.
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export function Offices() {
                   <MapIcon className="w-4 h-4 mr-2" aria-hidden="true" />
                   Zobrazit mapu
                 </Button>
-                <p className="text-xs text-foreground/60 max-w-xs">
+                <p className="text-xs text-foreground/70 max-w-xs">
                   Po kliknutí se načte mapa ze služby Google Mapy, která může ukládat cookies.
                 </p>
               </div>

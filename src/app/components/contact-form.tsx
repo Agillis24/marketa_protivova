@@ -83,7 +83,7 @@ export function ContactForm() {
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_subject" value="Nový dotaz z webu marketaprotivova.cz" />
           <input type="hidden" name="_template" value="table" />
-          <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} aria-hidden="true" />
+          <input type="text" name="_honey" autoComplete="off" style={{ display: 'none' }} tabIndex={-1} aria-hidden="true" />
           
           {/* Name */}
           <div className="space-y-2">
@@ -93,12 +93,13 @@ export function ContactForm() {
             <Input
               id="name"
               name="name"
+              autoComplete="name"
               type="text"
               required
               placeholder="Jan Novák"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="bg-white border-border/50 focus:border-accent h-11 md:h-12 text-sm md:text-base"
+              className="bg-white border-border/50 focus:border-accent h-11 md:h-12 text-base"
             />
           </div>
 
@@ -110,12 +111,13 @@ export function ContactForm() {
             <Input
               id="email"
               name="email"
+              autoComplete="email"
               type="email"
               required
               placeholder="jan.novak@email.cz"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="bg-white border-border/50 focus:border-accent h-11 md:h-12 text-sm md:text-base"
+              className="bg-white border-border/50 focus:border-accent h-11 md:h-12 text-base"
             />
           </div>
 
@@ -127,11 +129,12 @@ export function ContactForm() {
             <Input
               id="phone"
               name="phone"
+              autoComplete="tel"
               type="tel"
               placeholder="+420 123 456 789"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="bg-white border-border/50 focus:border-accent h-11 md:h-12 text-sm md:text-base"
+              className="bg-white border-border/50 focus:border-accent h-11 md:h-12 text-base"
             />
           </div>
 
@@ -147,7 +150,7 @@ export function ContactForm() {
               placeholder="Popište stručně svůj právní problém (např. rozvod, trestní řízení, smlouva, dluhy)…"
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="bg-white border-border/50 focus:border-accent min-h-[120px] md:min-h-[150px] text-sm md:text-base resize-none"
+              className="bg-white border-border/50 focus:border-accent min-h-[120px] md:min-h-[150px] text-base resize-none"
             />
           </div>
 
@@ -159,7 +162,7 @@ export function ContactForm() {
               required
               checked={formData.consent}
               onCheckedChange={(checked) => setFormData({ ...formData, consent: checked === true })}
-              className="mt-1"
+              className="mt-1 border-primary/60"
             />
             <Label 
               htmlFor="consent"
@@ -205,7 +208,7 @@ export function ContactForm() {
           {/* Info Note */}
           <div className="flex items-start gap-2 pt-4">
             <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-accent flex-shrink-0 mt-0.5" />
-            <p className="text-xs md:text-sm text-foreground/60">
+            <p className="text-xs md:text-sm text-foreground/70">
               Formulář je odesílán šifrovaně. Odpovím vám v nejbližším možném termínu.
             </p>
           </div>
